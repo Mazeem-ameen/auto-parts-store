@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="hero p-5 text-white rounded mb-4" style="background:#0b2f3a">
+  <div class="row align-items-center">
+    <div class="col-md-7">
+      <h1 class="display-5">Quality Auto Parts, Fast Delivery</h1>
+      <p>Find tires, brakes, engine parts and more — trusted brands, great prices.</p>
+      <a href="/products" class="btn btn-primary">Shop Now</a>
+    </div>
+    <div class="col-md-5">
+      <form action="/products" method="get">
+        <div class="input-group">
+          <input type="text" name="q" class="form-control" placeholder="Search parts, SKUs, names...">
+          <button class="btn btn-secondary" type="submit">Search</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<h3>Featured Parts</h3>
+<div class="row">
+  {% for p in featured %}
+  <div class="col-md-4 mb-4">
+    <div class="card h-100">
+      {% if p.image_filename %}
+      <img src="/static/images/{{p.image_filename}}" class="card-img-top" alt="{{p.name}}">
+      {% else %}
+      <img src="/static/images/placeholder.svg" class="card-img-top" alt="placeholder">
+      {% endif %}
+      <div class="card-body d-flex flex-column">
+        <h5 class="card-title">{{p.name}}</h5>
+        <p class="card-text text-muted">${{ '%.2f'|format(p.price) }}</p>
+        <a href="/product/{{p.id}}" class="mt-auto btn btn-outline-primary">View</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+{% endblock %}

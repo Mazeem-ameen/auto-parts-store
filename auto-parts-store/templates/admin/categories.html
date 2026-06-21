@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Manage Categories</h3>
+<form method="post" action="/admin/categories/add" class="row g-2 mb-3">
+  <div class="col-md-8"><input class="form-control" name="name" placeholder="New category name"></div>
+  <div class="col-md-4"><button class="btn btn-primary">Add</button></div>
+</form>
+<ul class="list-group">
+  {% for c in categories %}
+  <li class="list-group-item d-flex justify-content-between align-items-center">
+    {{c.name}}
+    <a href="/admin/categories/delete/{{c.id}}" class="btn btn-sm btn-danger">Delete</a>
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}

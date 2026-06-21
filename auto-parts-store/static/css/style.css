@@ -1,0 +1,5 @@
+:root{--accent:#0b2f3a;--accent-2:#e63946}
+body{background:#f8f9fa;color:#222}
+.hero{background:linear-gradient(90deg, rgba(11,47,58,1) 0%, rgba(14,84,100,1) 100%)}
+.card{box-shadow:0 6px 18px rgba(11,47,58,0.06)}
+.navbar-brand{font-weight:700}

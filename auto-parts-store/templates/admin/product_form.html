@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>{% if product %}Edit{% else %}Add{% endif %} Product</h3>
+<form method="post" enctype="multipart/form-data">
+  <div class="mb-3">
+    <label class="form-label">Name</label>
+    <input class="form-control" name="name" value="{{product.name if product}}">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Category</label>
+    <select name="category" class="form-select">
+      {% for c in categories %}
+      <option value="{{c.id}}" {% if product and product.category_id==c.id %}selected{% endif %}>{{c.name}}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Price</label>
+    <input class="form-control" name="price" value="{{product.price if product}}">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Stock</label>
+    <input class="form-control" name="stock" value="{{product.stock if product}}">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">SKU</label>
+    <input class="form-control" name="sku" value="{{product.sku if product}}">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Description</label>
+    <textarea class="form-control" name="description">{{product.description if product}}</textarea>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Image</label>
+    <input type="file" name="image" class="form-control">
+    {% if product and product.image_filename %}
+    <img src="/static/images/{{product.image_filename}}" style="max-width:120px;margin-top:8px">
+    {% endif %}
+  </div>
+  <button class="btn btn-primary" type="submit">Save</button>
+</form>
+{% endblock %}

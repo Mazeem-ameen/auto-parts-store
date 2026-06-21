@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Manage Products</h3>
+<a href="/admin/products/add" class="btn btn-sm btn-primary mb-3">Add Product</a>
+<table class="table">
+  <thead><tr><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr></thead>
+  <tbody>
+    {% for p in products %}
+    <tr>
+      <td>{{p.name}}</td>
+      <td>{{p.category.name if p.category}}</td>
+      <td>${{ '%.2f'|format(p.price) }}</td>
+      <td>{{p.stock}}</td>
+      <td>
+        <a href="/admin/products/edit/{{p.id}}" class="btn btn-sm btn-outline-secondary">Edit</a>
+        <a href="/admin/products/delete/{{p.id}}" class="btn btn-sm btn-danger">Delete</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
